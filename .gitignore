@@ -238,3 +238,6 @@ __marimo__/
 # Dossier outputs
 build/
 *.pdf
+!examples/**/*.pdf
+!examples/build/
+!examples/build/**

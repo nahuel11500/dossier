@@ -1,0 +1,42 @@
+dossier:
+  root: dossier
+  output_dir: build
+  outputs:
+    full: Example_Dossier_Full.pdf
+    secure: Example_Dossier_Secure.pdf
+    watermarked: Example_Dossier_Watermarked.pdf
+    secure_watermarked: Example_Dossier_Secure_Watermarked.pdf
+  watermark:
+    text: EXAMPLE - DO NOT SHARE
+    opacity: 0.18
+  include_separators: true
+  sensitive_files:
+    - John/Revenue/John_fiche_salaire_3.pdf
+
+sections:
+  - title: JOHN
+    subtitle: Applicant
+    files:
+      - John/John ID.pdf
+      - John/Revenue/John_fiche_salaire_1.pdf
+      - John/Revenue/John_fiche_salaire_2.pdf
+      - John/Revenue/John_fiche_salaire_3.pdf
+    descriptions:
+      - John ID
+      - John salary slip 1
+      - John salary slip 2
+      - John salary slip 3
+    sensitive_files:
+      - John/Revenue/John_fiche_salaire_3.pdf
+
+  - title: JANE
+    subtitle: Co-applicant
+    files:
+      - Jane/Jane_ID.pdf
+      - Jane/Garants/Garant_1/Jane_Garant_1_ID.pdf
+      - Jane/Garants/Garant_2/Jane_Garant_2_ID.pdf
+    descriptions:
+      - Jane ID
+      - Jane guarantor 1 ID
+      - Jane guarantor 2 ID
+    sensitive_files: []

@@ -38,7 +38,7 @@ See [just installation docs](https://just.systems/man/en/chapter_4.html) for mor
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-org/dossier.git
+git clone https://github.com/nahuel11500/dossier.git
 cd dossier
 ```
 

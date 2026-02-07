@@ -149,7 +149,7 @@ jobs:
       # 1. Go to https://pypi.org/manage/account/publishing/
        # 2. Add a new "pending publisher" with:
        #    - PyPI Project Name: dossier
-       #    - Owner: your-org (your GitHub username/org)
+       #    - Owner: nahuel11500 (your GitHub username/org)
        #    - Repository: dossier
       #    - Workflow name: release.yml
       #    - Environment name: pypi

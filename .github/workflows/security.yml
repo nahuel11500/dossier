@@ -45,7 +45,7 @@ jobs:
   codeql:
     name: CodeQL Analysis
     runs-on: ubuntu-latest
-    if: github.event_name != 'schedule' || github.repository == 'your-org/dossier'
+    if: github.event_name != 'schedule' || github.repository == 'nahuel11500/dossier'
 
     steps:
       - name: Checkout

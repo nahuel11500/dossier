@@ -116,7 +116,7 @@ def build_dossier(
         BuildResult with output details.
     """
 
-    secure = mode in {"secure", "watermarked"}
+    secure = mode in {"secure", "secure-watermarked"}
     include_separators = (
         config.include_separators if include_separators is None else include_separators
     )
@@ -155,7 +155,7 @@ def build_dossier(
             for page in reader.pages:
                 writer.add_page(page)
 
-    if mode == "watermarked":
+    if mode in {"watermarked", "secure-watermarked"}:
         watermark_page = create_watermark_page(config.watermark.text, config.watermark.opacity)
         for page in writer.pages:
             page.merge_page(watermark_page)
@@ -182,6 +182,8 @@ def _output_name(config: DossierConfig, mode: str) -> str:
         return config.outputs.secure
     if mode == "watermarked":
         return config.outputs.watermarked
+    if mode == "secure-watermarked":
+        return config.outputs.secure_watermarked
     raise BuildError(f"Unknown build mode: {mode}")
 
 

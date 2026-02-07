@@ -39,7 +39,7 @@ FROM python:3.14-slim AS runtime
 # Labels for container registry
 LABEL org.opencontainers.image.title="Dossier" \
       org.opencontainers.image.description="Build rental application PDF dossiers" \
-      org.opencontainers.image.source="https://github.com/your-org/dossier" \
+      org.opencontainers.image.source="https://github.com/nahuel11500/dossier" \
       org.opencontainers.image.licenses="MIT"
 
 # Create non-root user for security

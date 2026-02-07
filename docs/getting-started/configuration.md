@@ -11,7 +11,8 @@ dossier:
   outputs:
     full: Dossier_Location_Complet.pdf
     secure: Dossier_Location_Complet_SECURISE.pdf
-    watermarked: Dossier_Location_Complet_SECURISE_FILIGRANE.pdf
+    watermarked: Dossier_Location_Complet_FILIGRANE.pdf
+    secure_watermarked: Dossier_Location_Complet_SECURISE_FILIGRANE.pdf
   watermark:
     text: CONFIDENTIEL - USAGE LOCATION
     opacity: 0.18
@@ -28,11 +29,16 @@ sections:
     sensitive_files: []
 ```
 
+## Example Dossier
+
+The repository includes `examples/dossier.yml` and a matching folder structure under `examples/dossier/`.
+Use it to test the CLI quickly.
+
 ## Fields
 
 - `dossier.root`: Base folder containing PDFs.
 - `dossier.output_dir`: Output folder for generated PDFs.
-- `dossier.outputs`: File names for full, secure, and watermarked builds.
+- `dossier.outputs`: File names for full, secure, watermarked, and secure-watermarked builds (use `--mode full|secure|watermarked|secure-watermarked`).
 - `dossier.watermark`: Watermark text and opacity (0..1).
 - `dossier.include_separators`: Whether to insert section separators.
 - `dossier.sensitive_files`: Global list of files to exclude in secure builds.

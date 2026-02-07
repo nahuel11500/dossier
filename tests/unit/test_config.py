@@ -20,6 +20,7 @@ def test_load_config_minimal(tmp_path: Path) -> None:
     full: full.pdf
     secure: secure.pdf
     watermarked: watermarked.pdf
+    secure_watermarked: secure_watermarked.pdf
   watermark:
     text: CONFIDENTIAL
     opacity: 0.2
@@ -57,6 +58,7 @@ def test_load_config_missing_sections(tmp_path: Path) -> None:
     full: full.pdf
     secure: secure.pdf
     watermarked: watermarked.pdf
+    secure_watermarked: secure_watermarked.pdf
   watermark:
     text: CONFIDENTIAL
     opacity: 0.2
@@ -80,6 +82,7 @@ def test_load_config_invalid_opacity(tmp_path: Path) -> None:
     full: full.pdf
     secure: secure.pdf
     watermarked: watermarked.pdf
+    secure_watermarked: secure_watermarked.pdf
   watermark:
     text: CONFIDENTIAL
     opacity: 2
@@ -112,6 +115,7 @@ def test_load_config_glob_allows_empty_descriptions(tmp_path: Path) -> None:
     full: full.pdf
     secure: secure.pdf
     watermarked: watermarked.pdf
+    secure_watermarked: secure_watermarked.pdf
   watermark:
     text: CONFIDENTIAL
     opacity: 0.2
@@ -144,6 +148,7 @@ def test_load_config_empty_string_rejected(tmp_path: Path) -> None:
     full: full.pdf
     secure: secure.pdf
     watermarked: watermarked.pdf
+    secure_watermarked: secure_watermarked.pdf
   watermark:
     text: CONFIDENTIAL
     opacity: 0.2
@@ -176,6 +181,7 @@ def test_load_config_resolves_relative_paths(tmp_path: Path) -> None:
     full: full.pdf
     secure: secure.pdf
     watermarked: watermarked.pdf
+    secure_watermarked: secure_watermarked.pdf
   watermark:
     text: CONFIDENTIAL
     opacity: 0.2
@@ -259,6 +265,7 @@ def test_load_config_invalid_list_field(tmp_path: Path) -> None:
     full: full.pdf
     secure: secure.pdf
     watermarked: watermarked.pdf
+    secure_watermarked: secure_watermarked.pdf
   watermark:
     text: CONFIDENTIAL
     opacity: 0.2
@@ -291,6 +298,7 @@ def test_load_config_invalid_boolean(tmp_path: Path) -> None:
     full: full.pdf
     secure: secure.pdf
     watermarked: watermarked.pdf
+    secure_watermarked: secure_watermarked.pdf
   watermark:
     text: CONFIDENTIAL
     opacity: 0.2
@@ -311,3 +319,36 @@ sections:
 
     with pytest.raises(ConfigError):
         load_config(config_path)
+
+
+def test_load_config_defaults_secure_watermarked(tmp_path: Path) -> None:
+    config_path = tmp_path / "dossier.yml"
+    config_path.write_text(
+        """dossier:
+  root: dossier
+  output_dir: build
+  outputs:
+    full: full.pdf
+    secure: secure.pdf
+    watermarked: watermarked.pdf
+  watermark:
+    text: CONFIDENTIAL
+    opacity: 0.2
+  include_separators: true
+  sensitive_files: []
+
+sections:
+  - title: SECTION
+    subtitle: Example
+    files:
+      - a.pdf
+    descriptions:
+      - Example A
+    sensitive_files: []
+""",
+        encoding="utf-8",
+    )
+
+    config = load_config(config_path)
+
+    assert config.outputs.secure_watermarked == "watermarked.pdf"

@@ -25,8 +25,23 @@ uv run dossier build --mode full
 # Secure dossier (excludes sensitive files)
 uv run dossier build --mode secure
 
-# Secure dossier with watermark
+# Full dossier with watermark
 uv run dossier build --mode watermarked
+
+# Secure dossier with watermark
+uv run dossier build --mode secure-watermarked
+```
+
+## Example Dossier
+
+You can try the included example dossier:
+
+```bash
+uv run dossier check --config examples/dossier.yml
+uv run dossier build --mode full --config examples/dossier.yml
+uv run dossier build --mode watermarked --config examples/dossier.yml
+uv run dossier build --mode secure --config examples/dossier.yml
+uv run dossier build --mode secure-watermarked --config examples/dossier.yml
 ```
 
 ## Running Tests

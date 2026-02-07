@@ -4,7 +4,8 @@ dossier:
   outputs:
     full: Dossier_Location_Complet.pdf
     secure: Dossier_Location_Complet_SECURISE.pdf
-    watermarked: Dossier_Location_Complet_SECURISE_FILIGRANE.pdf
+    watermarked: Dossier_Location_Complet_FILIGRANE.pdf
+    secure_watermarked: Dossier_Location_Complet_SECURISE_FILIGRANE.pdf
   watermark:
     text: CONFIDENTIEL - USAGE LOCATION
     opacity: 0.18

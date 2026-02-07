@@ -54,6 +54,10 @@ def test_cli_check_and_build_success() -> None:
     full: full.pdf
     secure: secure.pdf
     watermarked: watermarked.pdf
+    secure_watermarked: secure_watermarked.pdf
+    secure_watermarked: secure_watermarked.pdf
+    secure_watermarked: secure_watermarked.pdf
+    secure_watermarked: secure_watermarked.pdf
   watermark:
     text: CONFIDENTIAL
     opacity: 0.2
@@ -93,6 +97,10 @@ def test_cli_build_with_overrides() -> None:
     full: full.pdf
     secure: secure.pdf
     watermarked: watermarked.pdf
+    secure_watermarked: secure_watermarked.pdf
+    secure_watermarked: secure_watermarked.pdf
+    secure_watermarked: secure_watermarked.pdf
+    secure_watermarked: secure_watermarked.pdf
   watermark:
     text: CONFIDENTIAL
     opacity: 0.2
@@ -139,6 +147,10 @@ def test_cli_check_missing_files() -> None:
     full: full.pdf
     secure: secure.pdf
     watermarked: watermarked.pdf
+    secure_watermarked: secure_watermarked.pdf
+    secure_watermarked: secure_watermarked.pdf
+    secure_watermarked: secure_watermarked.pdf
+    secure_watermarked: secure_watermarked.pdf
   watermark:
     text: CONFIDENTIAL
     opacity: 0.2
@@ -174,6 +186,7 @@ def test_cli_build_no_output_path() -> None:
     full: full.pdf
     secure: secure.pdf
     watermarked: watermarked.pdf
+    secure_watermarked: secure_watermarked.pdf
   watermark:
     text: CONFIDENTIAL
     opacity: 0.2
@@ -275,6 +288,43 @@ sections:
         result = runner.invoke(
             app,
             ["build", "--mode", "full", "--config", "dossier.yml", "--no-separators"],
+        )
+
+
+def test_cli_build_secure_watermarked_mode() -> None:
+    with runner.isolated_filesystem():
+        root = Path("dossier")
+        root.mkdir()
+        _write_pdf(root / "a.pdf")
+
+        Path("dossier.yml").write_text(
+            """dossier:
+  root: dossier
+  output_dir: build
+  outputs:
+    full: full.pdf
+    secure: secure.pdf
+    watermarked: watermarked.pdf
+  watermark:
+    text: CONFIDENTIAL
+    opacity: 0.2
+  include_separators: false
+  sensitive_files: []
+
+sections:
+  - title: SECTION
+    subtitle: Example
+    files:
+      - a.pdf
+    descriptions: []
+    sensitive_files: []
+""",
+            encoding="utf-8",
+        )
+
+        result = runner.invoke(
+            app,
+            ["build", "--mode", "secure-watermarked", "--config", "dossier.yml"],
         )
 
         assert result.exit_code == 0

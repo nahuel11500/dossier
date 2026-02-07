@@ -5,10 +5,10 @@
 site_name: Dossier
 site_description: Build rental application PDF dossiers from YAML configuration
 site_author: Your Name
-site_url: https://example.com/dossier
+site_url: https://github.com/nahuel11500/dossier
 
-repo_name: your-org/dossier
-repo_url: https://github.com/your-org/dossier
+repo_name: nahuel11500/dossier
+repo_url: https://github.com/nahuel11500/dossier
 edit_uri: edit/main/docs/
 
 copyright: Copyright &copy; 2026 Your Name

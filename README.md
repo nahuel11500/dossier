@@ -25,8 +25,11 @@ uv run dossier init
 # Validate files
 uv run dossier check --config dossier.yml
 
-# Build a secure dossier with watermark
+# Build a full dossier with watermark
 uv run dossier build --mode watermarked
+
+# Build a secure dossier with watermark
+uv run dossier build --mode secure-watermarked
 ```
 
 ## 📁 Project Structure
@@ -59,6 +62,18 @@ just container-run
 # Or manually
 docker build -f Containerfile -t dossier:latest .
 docker run --rm -v "$PWD:/work" -w /work dossier:latest build --config dossier.yml
+```
+
+## 🧰 Example Dossier
+
+An example dossier lives in `examples/` so you can try the CLI immediately:
+
+```bash
+uv run dossier check --config examples/dossier.yml
+uv run dossier build --mode full --config examples/dossier.yml
+uv run dossier build --mode watermarked --config examples/dossier.yml
+uv run dossier build --mode secure --config examples/dossier.yml
+uv run dossier build --mode secure-watermarked --config examples/dossier.yml
 ```
 
 ## 📖 Documentation

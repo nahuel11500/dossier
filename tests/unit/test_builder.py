@@ -31,7 +31,12 @@ def test_build_dossier_secure_excludes_sensitive(tmp_path: Path) -> None:
     config = DossierConfig(
         root=root,
         output_dir=tmp_path / "build",
-        outputs=OutputConfig(full="full.pdf", secure="secure.pdf", watermarked="water.pdf"),
+        outputs=OutputConfig(
+            full="full.pdf",
+            secure="secure.pdf",
+            watermarked="water.pdf",
+            secure_watermarked="secure_watermarked.pdf",
+        ),
         watermark=WatermarkConfig(text="CONF", opacity=0.2),
         include_separators=False,
         sections=(
@@ -60,7 +65,12 @@ def test_build_dossier_reports_missing(tmp_path: Path) -> None:
     config = DossierConfig(
         root=root,
         output_dir=tmp_path / "build",
-        outputs=OutputConfig(full="full.pdf", secure="secure.pdf", watermarked="water.pdf"),
+        outputs=OutputConfig(
+            full="full.pdf",
+            secure="secure.pdf",
+            watermarked="water.pdf",
+            secure_watermarked="secure_watermarked.pdf",
+        ),
         watermark=WatermarkConfig(text="CONF", opacity=0.2),
         include_separators=False,
         sections=(
@@ -90,7 +100,12 @@ def test_build_dossier_writes_output_and_watermark(tmp_path: Path) -> None:
     config = DossierConfig(
         root=root,
         output_dir=tmp_path / "build",
-        outputs=OutputConfig(full="full.pdf", secure="secure.pdf", watermarked="water.pdf"),
+        outputs=OutputConfig(
+            full="full.pdf",
+            secure="secure.pdf",
+            watermarked="water.pdf",
+            secure_watermarked="secure_watermarked.pdf",
+        ),
         watermark=WatermarkConfig(text="CONF", opacity=0.2),
         include_separators=False,
         sections=(
@@ -151,7 +166,12 @@ def test_build_dossier_invalid_mode_raises(tmp_path: Path) -> None:
     config = DossierConfig(
         root=root,
         output_dir=tmp_path / "build",
-        outputs=OutputConfig(full="full.pdf", secure="secure.pdf", watermarked="water.pdf"),
+        outputs=OutputConfig(
+            full="full.pdf",
+            secure="secure.pdf",
+            watermarked="water.pdf",
+            secure_watermarked="secure_watermarked.pdf",
+        ),
         watermark=WatermarkConfig(text="CONF", opacity=0.2),
         include_separators=False,
         sections=(),
@@ -169,7 +189,12 @@ def test_build_dossier_missing_files_included(tmp_path: Path) -> None:
     config = DossierConfig(
         root=root,
         output_dir=tmp_path / "build",
-        outputs=OutputConfig(full="full.pdf", secure="secure.pdf", watermarked="water.pdf"),
+        outputs=OutputConfig(
+            full="full.pdf",
+            secure="secure.pdf",
+            watermarked="water.pdf",
+            secure_watermarked="secure_watermarked.pdf",
+        ),
         watermark=WatermarkConfig(text="CONF", opacity=0.2),
         include_separators=False,
         sections=(
@@ -196,7 +221,12 @@ def test_build_dossier_handles_glob_no_match(tmp_path: Path) -> None:
     config = DossierConfig(
         root=root,
         output_dir=tmp_path / "build",
-        outputs=OutputConfig(full="full.pdf", secure="secure.pdf", watermarked="water.pdf"),
+        outputs=OutputConfig(
+            full="full.pdf",
+            secure="secure.pdf",
+            watermarked="water.pdf",
+            secure_watermarked="secure_watermarked.pdf",
+        ),
         watermark=WatermarkConfig(text="CONF", opacity=0.2),
         include_separators=False,
         sections=(
@@ -226,7 +256,12 @@ def test_build_dossier_writes_separator(tmp_path: Path) -> None:
     config = DossierConfig(
         root=root,
         output_dir=tmp_path / "build",
-        outputs=OutputConfig(full="full.pdf", secure="secure.pdf", watermarked="water.pdf"),
+        outputs=OutputConfig(
+            full="full.pdf",
+            secure="secure.pdf",
+            watermarked="water.pdf",
+            secure_watermarked="secure_watermarked.pdf",
+        ),
         watermark=WatermarkConfig(text="CONF", opacity=0.2),
         include_separators=True,
         sections=(
@@ -260,7 +295,12 @@ def test_build_dossier_secure_filters_global_sensitive(tmp_path: Path) -> None:
     config = DossierConfig(
         root=root,
         output_dir=tmp_path / "build",
-        outputs=OutputConfig(full="full.pdf", secure="secure.pdf", watermarked="water.pdf"),
+        outputs=OutputConfig(
+            full="full.pdf",
+            secure="secure.pdf",
+            watermarked="water.pdf",
+            secure_watermarked="secure_watermarked.pdf",
+        ),
         watermark=WatermarkConfig(text="CONF", opacity=0.2),
         include_separators=False,
         sections=(
@@ -280,6 +320,42 @@ def test_build_dossier_secure_filters_global_sensitive(tmp_path: Path) -> None:
     assert file_b in result.excluded_files
 
 
+def test_build_dossier_secure_watermarked_uses_output_name(tmp_path: Path) -> None:
+    root = tmp_path / "dossier"
+    root.mkdir()
+
+    file_a = root / "a.pdf"
+    _write_pdf(file_a)
+
+    config = DossierConfig(
+        root=root,
+        output_dir=tmp_path / "build",
+        outputs=OutputConfig(
+            full="full.pdf",
+            secure="secure.pdf",
+            watermarked="water.pdf",
+            secure_watermarked="secure_water.pdf",
+        ),
+        watermark=WatermarkConfig(text="CONF", opacity=0.2),
+        include_separators=False,
+        sections=(
+            SectionConfig(
+                title="TEST",
+                subtitle="",
+                files=("a.pdf",),
+                descriptions=(),
+                sensitive_files=(),
+            ),
+        ),
+        global_sensitive_files=(),
+    )
+
+    result = build_dossier(config, mode="secure-watermarked", dry_run=True)
+
+    assert result.output_path is not None
+    assert result.output_path.name == "secure_water.pdf"
+
+
 def test_build_dossier_dry_run_no_output(tmp_path: Path) -> None:
     root = tmp_path / "dossier"
     root.mkdir()
@@ -290,7 +366,12 @@ def test_build_dossier_dry_run_no_output(tmp_path: Path) -> None:
     config = DossierConfig(
         root=root,
         output_dir=tmp_path / "build",
-        outputs=OutputConfig(full="full.pdf", secure="secure.pdf", watermarked="water.pdf"),
+        outputs=OutputConfig(
+            full="full.pdf",
+            secure="secure.pdf",
+            watermarked="water.pdf",
+            secure_watermarked="secure_watermarked.pdf",
+        ),
         watermark=WatermarkConfig(text="CONF", opacity=0.2),
         include_separators=False,
         sections=(

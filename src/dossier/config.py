@@ -26,6 +26,7 @@ class OutputConfig:
     full: str
     secure: str
     watermarked: str
+    secure_watermarked: str
 
 
 @dataclass(frozen=True)
@@ -86,10 +87,16 @@ def load_config(config_path: Path) -> DossierConfig:
     output_dir = _resolve_path(base_dir, _expect_string(dossier, "output_dir"))
 
     outputs_raw = _expect_mapping(dossier, "outputs")
+    watermarked = _expect_string(outputs_raw, "watermarked")
     outputs = OutputConfig(
         full=_expect_string(outputs_raw, "full"),
         secure=_expect_string(outputs_raw, "secure"),
-        watermarked=_expect_string(outputs_raw, "watermarked"),
+        watermarked=watermarked,
+        secure_watermarked=_expect_string(
+            outputs_raw,
+            "secure_watermarked",
+            default=outputs_raw.get("secure-watermarked", watermarked),
+        ),
     )
 
     watermark_raw = _expect_mapping(dossier, "watermark")
@@ -144,6 +151,8 @@ def _expect_mapping(data: dict[str, Any], key: str) -> dict[str, Any]:
 
 def _expect_string(data: dict[str, Any], key: str, default: str | None = None) -> str:
     value = data.get(key, default)
+    if value is None:
+        raise ConfigError(f"Missing or invalid '{key}' string")
     if not isinstance(value, str):
         raise ConfigError(f"Missing or invalid '{key}' string")
     if not value:

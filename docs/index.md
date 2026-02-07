@@ -23,8 +23,11 @@ dossier init
 # Validate files
 dossier check --config dossier.yml
 
-# Build a secure dossier with watermark
+# Build a full dossier with watermark
 dossier build --mode watermarked
+
+# Build a secure dossier with watermark
+dossier build --mode secure-watermarked
 ```
 
 ## 📖 Documentation

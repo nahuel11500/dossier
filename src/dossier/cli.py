@@ -97,7 +97,7 @@ def build(
         "full",
         "--mode",
         "-m",
-        help="Build mode: full, secure, or watermarked.",
+        help="Build mode: full, secure, watermarked, or secure-watermarked.",
     ),
     config_path: Path = typer.Option(
         Path("dossier.yml"),
@@ -115,8 +115,10 @@ def build(
     """Build a dossier PDF from YAML configuration."""
 
     mode = mode.lower().strip()
-    if mode not in {"full", "secure", "watermarked"}:
-        console.print("[red]Invalid mode. Use full, secure, or watermarked.[/red]")
+    if mode not in {"full", "secure", "watermarked", "secure-watermarked"}:
+        console.print(
+            "[red]Invalid mode. Use full, secure, watermarked, or secure-watermarked.[/red]"
+        )
         raise typer.Exit(code=1)
 
     config = _load_with_overrides(config_path, root=root, output_dir=output_dir)
@@ -221,7 +223,8 @@ def _starter_config() -> str:
   outputs:
     full: Dossier_Location_Complet.pdf
     secure: Dossier_Location_Complet_SECURISE.pdf
-    watermarked: Dossier_Location_Complet_SECURISE_FILIGRANE.pdf
+    watermarked: Dossier_Location_Complet_FILIGRANE.pdf
+    secure_watermarked: Dossier_Location_Complet_SECURISE_FILIGRANE.pdf
   watermark:
     text: CONFIDENTIEL - USAGE LOCATION
     opacity: 0.18

@@ -51,10 +51,10 @@ Images are tagged with:
 
 ```bash
 # Pull latest
-docker pull ghcr.io/your-org/dossier:latest
+docker pull ghcr.io/nahuel11500/dossier:latest
 
 # Pull specific version
-docker pull ghcr.io/your-org/dossier:v1.0.0
+docker pull ghcr.io/nahuel11500/dossier:v1.0.0
 ```
 
 ### Authentication Setup

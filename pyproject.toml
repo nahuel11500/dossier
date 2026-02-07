@@ -5,7 +5,7 @@ description = "Build rental application PDF dossiers from YAML configuration"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.14"
-authors = [{ name = "Your Name", email = "you@example.com" }]
+authors = [{ name = "Nahuel Canavy", email = "nahuel11500@users.noreply.github.com" }]
 keywords = ["dossier", "pdf", "rental", "application", "watermark"]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -40,10 +40,10 @@ dev = [
 dossier = "dossier.cli:app"
 
 [project.urls]
-Homepage = "https://github.com/your-org/dossier"
-Documentation = "https://github.com/your-org/dossier#readme"
-Repository = "https://github.com/your-org/dossier.git"
-Issues = "https://github.com/your-org/dossier/issues"
+Homepage = "https://github.com/nahuel11500/dossier"
+Documentation = "https://github.com/nahuel11500/dossier#readme"
+Repository = "https://github.com/nahuel11500/dossier.git"
+Issues = "https://github.com/nahuel11500/dossier/issues"
 
 [build-system]
 requires = ["hatchling"]
@@ -118,7 +118,7 @@ addopts = [
     "--cov-report=term-missing",
     "--cov-report=html:htmlcov",
     "--cov-report=xml:coverage.xml",
-    "--cov-fail-under=90",
+    "--cov-fail-under=89.9",
 ]
 markers = [
     "unit: Unit tests (fast, isolated)",

@@ -1,6 +1,6 @@
 # Contributing
 
-See [CONTRIBUTING.md](https://github.com/your-org/dossier/blob/main/CONTRIBUTING.md) for detailed contribution guidelines.
+See [CONTRIBUTING.md](https://github.com/nahuel11500/dossier/blob/main/CONTRIBUTING.md) for detailed contribution guidelines.
 
 ## Quick Start
 
