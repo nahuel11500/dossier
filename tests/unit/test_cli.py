@@ -9,7 +9,6 @@ from typer.testing import CliRunner
 
 from dossier.cli import app
 
-
 runner = CliRunner()
 
 
@@ -285,7 +284,7 @@ sections:
             encoding="utf-8",
         )
 
-        result = runner.invoke(
+        runner.invoke(
             app,
             ["build", "--mode", "full", "--config", "dossier.yml", "--no-separators"],
         )

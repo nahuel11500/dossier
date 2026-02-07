@@ -4,14 +4,18 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable
+from typing import TYPE_CHECKING
 
 from pypdf import PdfReader, PdfWriter
 
-from dossier.config import DossierConfig, SectionConfig
 from dossier.errors import BuildError
 from dossier.separators import create_separator_page
 from dossier.watermark import create_watermark_page
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
+
+    from dossier.config import DossierConfig, SectionConfig
 
 
 @dataclass(frozen=True)
@@ -170,8 +174,8 @@ def build_dossier(
         output_path=output_path,
         ordered_files=tuple(ordered_files),
         excluded_files=tuple(excluded),
-        missing_files=tuple(),
-        encrypted_files=tuple(),
+        missing_files=(),
+        encrypted_files=(),
     )
 
 

@@ -3,15 +3,18 @@
 from __future__ import annotations
 
 import io
-from typing import Any, Iterable
+from typing import TYPE_CHECKING, Any
 
 from pypdf import PdfReader
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
 
+if TYPE_CHECKING:
+    from collections.abc import Iterable
 
-def create_separator_page(title: str, subtitle: str, documents: Iterable[str]) -> Any:  # noqa: ANN401
+
+def create_separator_page(title: str, subtitle: str, documents: Iterable[str]) -> Any:
     """Create a separator page as a PDF page object.
 
     Args:
