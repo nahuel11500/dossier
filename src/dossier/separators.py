@@ -56,11 +56,22 @@ def create_separator_page(title: str, subtitle: str, documents: Iterable[str]) -
         can.drawString(80, y_position, "Documents included:")
         y_position -= 24
         can.setFont("Helvetica", 10)
+        rendered_count = 0
         for doc in doc_list:
             if y_position < 100:
                 break
             can.drawString(100, y_position, f"- {doc}")
             y_position -= 18
+            rendered_count += 1
+
+        # Show truncation indicator if not all documents fit
+        if rendered_count < len(doc_list):
+            remaining = len(doc_list) - rendered_count
+            can.setFillColor(HexColor("#9B9B9B"))
+            can.setFont("Helvetica-Oblique", 9)
+            can.drawString(
+                100, y_position, f"... and {remaining} more document{'s' if remaining > 1 else ''}"
+            )
 
     can.save()
     packet.seek(0)
