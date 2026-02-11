@@ -1,6 +1,6 @@
 [project]
 name = "dossier"
-version = "1.0.0"
+version = "1.0.1"
 description = "Build rental application PDF dossiers from YAML configuration"
 readme = "README.md"
 license = { text = "MIT" }
