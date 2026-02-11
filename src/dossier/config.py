@@ -87,15 +87,13 @@ def load_config(config_path: Path) -> DossierConfig:
     output_dir = _resolve_path(base_dir, _expect_string(dossier, "output_dir"))
 
     outputs_raw = _expect_mapping(dossier, "outputs")
-    watermarked = _expect_string(outputs_raw, "watermarked")
+    watermarked_output = _expect_string(outputs_raw, "watermarked")
     outputs = OutputConfig(
         full=_expect_string(outputs_raw, "full"),
         secure=_expect_string(outputs_raw, "secure"),
-        watermarked=watermarked,
+        watermarked=watermarked_output,
         secure_watermarked=_expect_string(
-            outputs_raw,
-            "secure_watermarked",
-            default=outputs_raw.get("secure-watermarked", watermarked),
+            outputs_raw, "secure_watermarked", default=watermarked_output
         ),
     )
 

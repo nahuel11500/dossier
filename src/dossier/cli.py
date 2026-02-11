@@ -9,10 +9,9 @@ from rich.console import Console
 from rich.table import Table
 
 from dossier import __app_name__, __version__
-from dossier.builder import build_dossier
+from dossier.builder import BuildResult, build_dossier
 from dossier.config import DossierConfig, load_config
 from dossier.errors import ConfigError
-
 
 app = typer.Typer(
     name=__app_name__,
@@ -183,36 +182,28 @@ def _load_with_overrides(
     return config
 
 
-def _print_validation_summary(result: object, config: DossierConfig) -> None:
+def _print_validation_summary(result: BuildResult, config: DossierConfig) -> None:
     table = Table(title="Dossier Check")
     table.add_column("Item", style="cyan")
     table.add_column("Value", style="green")
 
-    if hasattr(result, "ordered_files"):
-        ordered_files = getattr(result, "ordered_files")
-        table.add_row("Files", str(len(ordered_files)))
-
-    if hasattr(result, "excluded_files"):
-        excluded_files = getattr(result, "excluded_files")
-        table.add_row("Excluded", str(len(excluded_files)))
-
-    missing_files = getattr(result, "missing_files", ())
-    encrypted_files = getattr(result, "encrypted_files", ())
-    table.add_row("Missing", str(len(missing_files)))
-    table.add_row("Encrypted", str(len(encrypted_files)))
+    table.add_row("Files", str(len(result.ordered_files)))
+    table.add_row("Excluded", str(len(result.excluded_files)))
+    table.add_row("Missing", str(len(result.missing_files)))
+    table.add_row("Encrypted", str(len(result.encrypted_files)))
     table.add_row("Root", str(config.root))
     table.add_row("Output Dir", str(config.output_dir))
 
     console.print(table)
 
-    if missing_files:
+    if result.missing_files:
         console.print("[red]Missing files:[/red]")
-        for path in missing_files:
+        for path in result.missing_files:
             console.print(f"  - {path}")
 
-    if encrypted_files:
+    if result.encrypted_files:
         console.print("[red]Encrypted files:[/red]")
-        for path in encrypted_files:
+        for path in result.encrypted_files:
             console.print(f"  - {path}")
 
 

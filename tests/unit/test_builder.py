@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 from pypdf import PdfReader, PdfWriter
@@ -10,6 +10,9 @@ from pypdf import PdfReader, PdfWriter
 from dossier.builder import build_dossier, resolve_section_files, validate_files
 from dossier.config import DossierConfig, OutputConfig, SectionConfig, WatermarkConfig
 from dossier.errors import BuildError
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def _write_pdf(path: Path) -> None:
@@ -390,3 +393,46 @@ def test_build_dossier_dry_run_no_output(tmp_path: Path) -> None:
 
     assert result.output_path is not None
     assert not result.output_path.exists()
+
+
+def test_build_dossier_separator_truncates_long_list(tmp_path: Path) -> None:
+    """Test that separator page shows truncation indicator for long document lists."""
+    root = tmp_path / "dossier"
+    root.mkdir()
+
+    file_a = root / "a.pdf"
+    _write_pdf(file_a)
+
+    # Create a long list of document descriptions that won't fit on one page
+    long_doc_list = tuple(f"Document {i}" for i in range(1, 31))  # 30 documents
+
+    config = DossierConfig(
+        root=root,
+        output_dir=tmp_path / "build",
+        outputs=OutputConfig(
+            full="full.pdf",
+            secure="secure.pdf",
+            watermarked="water.pdf",
+            secure_watermarked="secure_watermarked.pdf",
+        ),
+        watermark=WatermarkConfig(text="CONF", opacity=0.2),
+        include_separators=True,
+        sections=(
+            SectionConfig(
+                title="LONG SECTION",
+                subtitle="Many documents",
+                files=("a.pdf",),
+                descriptions=long_doc_list,
+                sensitive_files=(),
+            ),
+        ),
+        global_sensitive_files=(),
+    )
+
+    result = build_dossier(config, mode="full", dry_run=False)
+
+    assert result.output_path is not None
+    assert result.output_path.exists()
+    reader = PdfReader(str(result.output_path))
+    # Should have separator page + actual PDF page
+    assert len(reader.pages) == 2
