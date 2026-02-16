@@ -23,7 +23,7 @@ jobs:
   osv-scan-scheduled:
     name: OSV-Scanner (Scheduled)
     if: github.event_name == 'push' || github.event_name == 'schedule'
-    uses: "google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@v2.3.2"
+    uses: "google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@v2.3.3"
     with:
       scan-args: |-
         --lockfile=uv.lock
@@ -34,7 +34,7 @@ jobs:
   osv-scan-pr:
     name: OSV-Scanner (PR)
     if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
-    uses: "google/osv-scanner-action/.github/workflows/osv-scanner-reusable-pr.yml@v2.3.2"
+    uses: "google/osv-scanner-action/.github/workflows/osv-scanner-reusable-pr.yml@v2.3.3"
     with:
       scan-args: |-
         --lockfile=uv.lock
