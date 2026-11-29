@@ -14,7 +14,7 @@ repos:
   # General file checks
   # ==========================================================================
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace
         args: [--markdown-linebreak-ext=md]
@@ -35,7 +35,7 @@ repos:
   # Ruff - Python linting and formatting
   # ==========================================================================
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.8.6
+    rev: v0.17.6
     hooks:
       - id: ruff
         args: [--fix, --exit-non-zero-on-fix]
@@ -57,7 +57,7 @@ repos:
   # Conventional Commits validation
   # ==========================================================================
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: v4.1.0
+    rev: v4.20.1
     hooks:
       - id: commitizen
         stages: [commit-msg]

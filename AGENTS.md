@@ -145,6 +145,7 @@ def greet_user(user: User) -> str:
 ```python
 from dossier.config import load_config
 
+
 def process_data(data: dict) -> dict:
     """Process input data with validation."""
     if not data:
@@ -171,10 +172,12 @@ def process_data(data: dict) -> dict:
 ```python
 import pytest
 
+
 @pytest.mark.unit
 def test_something_fast():
     """Unit test - fast and isolated."""
     pass
+
 
 @pytest.mark.integration
 def test_something_with_dependencies():
