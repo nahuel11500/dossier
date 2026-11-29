@@ -2,14 +2,27 @@
 
 from __future__ import annotations
 
+from contextlib import chdir, contextmanager
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from typing import TYPE_CHECKING
 
 from pypdf import PdfWriter
 from typer.testing import CliRunner
 
 from dossier.cli import app
 
+if TYPE_CHECKING:
+    from collections.abc import Iterator
+
 runner = CliRunner()
+
+
+@contextmanager
+def isolated_filesystem() -> Iterator[None]:
+    """Run the block in a fresh temporary directory (Typer's CliRunner no longer offers it)."""
+    with TemporaryDirectory() as tmp, chdir(tmp):
+        yield
 
 
 def _write_pdf(path: Path) -> None:
@@ -40,7 +53,7 @@ def test_cli_build_missing_config(tmp_path: Path) -> None:
 
 
 def test_cli_check_and_build_success() -> None:
-    with runner.isolated_filesystem():
+    with isolated_filesystem():
         root = Path("dossier")
         root.mkdir()
         _write_pdf(root / "a.pdf")
@@ -83,7 +96,7 @@ sections:
 
 
 def test_cli_build_with_overrides() -> None:
-    with runner.isolated_filesystem():
+    with isolated_filesystem():
         root = Path("source")
         root.mkdir()
         _write_pdf(root / "a.pdf")
@@ -137,7 +150,7 @@ sections:
 
 
 def test_cli_check_missing_files() -> None:
-    with runner.isolated_filesystem():
+    with isolated_filesystem():
         Path("dossier.yml").write_text(
             """dossier:
   root: dossier
@@ -172,7 +185,7 @@ sections:
 
 
 def test_cli_build_no_output_path() -> None:
-    with runner.isolated_filesystem():
+    with isolated_filesystem():
         root = Path("dossier")
         root.mkdir()
         _write_pdf(root / "a.pdf")
@@ -218,7 +231,7 @@ def test_cli_version_flag() -> None:
 
 
 def test_cli_check_with_root_override() -> None:
-    with runner.isolated_filesystem():
+    with isolated_filesystem():
         root = Path("root")
         root.mkdir()
         _write_pdf(root / "a.pdf")
@@ -254,7 +267,7 @@ sections:
 
 
 def test_cli_build_no_separators_flag() -> None:
-    with runner.isolated_filesystem():
+    with isolated_filesystem():
         root = Path("dossier")
         root.mkdir()
         _write_pdf(root / "a.pdf")
@@ -291,7 +304,7 @@ sections:
 
 
 def test_cli_build_secure_watermarked_mode() -> None:
-    with runner.isolated_filesystem():
+    with isolated_filesystem():
         root = Path("dossier")
         root.mkdir()
         _write_pdf(root / "a.pdf")
